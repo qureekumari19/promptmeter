@@ -1,0 +1,20 @@
+# PromptMeter — AI Agent Financial Guardrail & Stripe Usage Proxy
+
+PromptMeter sits between autonomous multi-step AI agents and LLMs, turning Stripe into a real-time execution circuit-breaker. It tracks exact token usage per step, streams events to Stripe Billing Meters, and triggers deterministic off-session auto-top-ups—or halts execution cold—before runaway loops drain a budget.
+
+## Stripe Primitives Used
+- `stripe.billing.meters.list` & `meters.create` — Auto-provisions `promptmeter_tokens_consumed` meter on startup
+- `stripe.checkout.sessions.create` (`setup_future_usage: 'off_session'`) — Funds initial credits & vaults card
+- `stripe.billing.meterEvents.create` — Streams token consumption after every agent step
+- `stripe.paymentIntents.create` (`off_session: true, confirm: true`) — Executes idempotent auto-reloads mid-run
+- `stripe.webhooks.constructEvent` — Verifies live Stripe webhooks (`checkout.session.completed`, `payment_intent.succeeded`)
+
+## Quick Start
+
+### 1. Start the Backend
+```bash
+cd backend
+cp .env.example .env
+# Fill in STRIPE_SECRET_KEY (and optionally GEMINI_API_KEY)
+npm install
+npm start

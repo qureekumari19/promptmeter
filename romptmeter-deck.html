@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptMeter — Presentation Deck</title>
+    <style>
+        :root {
+          --bg: #0b1120;
+          --card: #111a2e;
+          --border: #24324d;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --indigo: #6366f1;
+          --indigo-soft: rgba(99, 102, 241, 0.16);
+          --emerald: #10b981;
+          --emerald-soft: rgba(16, 185, 129, 0.15);
+          --amber: #f59e0b;
+          --amber-soft: rgba(245, 158, 11, 0.15);
+          --rose: #f43f5e;
+          --rose-soft: rgba(244, 63, 94, 0.15);
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+          background: #050811;
+          color: var(--text);
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .toolbar {
+          position: fixed;
+          top: 16px;
+          right: 20px;
+          z-index: 100;
+          display: flex;
+          gap: 10px;
+          background: rgba(17, 26, 46, 0.92);
+          border: 1px solid var(--border);
+          padding: 10px 14px;
+          border-radius: 10px;
+          backdrop-filter: blur(8px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .toolbar span {
+          font-size: 12px;
+          color: var(--muted);
+          align-self: center;
+        }
+
+        .toolbar button {
+          background: var(--indigo);
+          color: white;
+          border: none;
+          padding: 8px 14px;
+          border-radius: 7px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .slide {
+          width: 297mm;
+          height: 210mm;
+          margin: 24px auto;
+          padding: 16mm 18mm;
+          background: radial-gradient(circle at top right, #162244 0%, var(--bg) 55%);
+          border: 1px solid var(--border);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          position: relative;
+          overflow: hidden;
+          page-break-after: always;
+          break-after: page;
+        }
+
+        .slide-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid var(--border);
+          padding-bottom: 10px;
+          margin-bottom: 18px;
+        }
+
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-weight: 700;
+          font-size: 15px;
+          color: var(--text);
+        }
+
+        .brand-badge {
+          background: var(--indigo-soft);
+          color: #a5b4fc;
+          border: 1px solid rgba(99, 102, 241, 0.4);
+          font-size: 11px;
+          padding: 3px 9px;
+          border-radius: 999px;
+          font-weight: 600;
+        }
+
+        .slide-num {
+          font-size: 12px;
+          color: var(--muted);
+          font-family: Consolas, monospace;
+        }
+
+        h1 {
+          font-size: 46px;
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+          margin-bottom: 14px;
+        }
+
+        h2 {
+          font-size: 28px;
+          line-height: 1.2;
+          margin-bottom: 8px;
+          letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+          font-size: 18px;
+          color: var(--muted);
+          line-height: 1.5;
+          max-width: 82%;
+        }
+
+        .eyebrow {
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          font-size: 11px;
+          font-weight: 700;
+          color: #818cf8;
+          margin-bottom: 8px;
+        }
+
+        .grid-2 {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+          flex: 1;
+          align-content: center;
+        }
+
+        .grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          flex: 1;
+          align-content: center;
+        }
+
+        .card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 20px;
+        }
+
+        .card h3 {
+          font-size: 17px;
+          margin-bottom: 8px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .card p, .card li {
+          font-size: 13.5px;
+          color: var(--muted);
+          line-height: 1.55;
+        }
+
+        .card ul {
+          padding-left: 18px;
+          margin-top: 8px;
+        }
+
+        .card li {
+          margin-bottom: 6px;
+        }
+
+        .pill {
+          display: inline-block;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 4px 10px;
+          border-radius: 999px;
+          margin-bottom: 10px;
+          font-family: Consolas, monospace;
+        }
+
+        .pill-indigo { background: var(--indigo-soft); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.4); }
+        .pill-emerald { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+        .pill-amber { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+        .pill-rose { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+
+        .hero-stats {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+          margin-top: 26px;
+        }
+
+        .stat-box {
+          background: rgba(17, 26, 46, 0.85);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 14px 16px;
+        }
+
+        .stat-box .val {
+          font-size: 22px;
+          font-weight: 700;
+          color: white;
+          margin-bottom: 4px;
+        }
+
+        .stat-box .lbl {
+          font-size: 12px;
+          color: var(--muted);
+        }
+
+        .flow {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 12px;
+          align-items: stretch;
+          margin: 18px 0;
+        }
+
+        .flow-step {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 14px;
+          position: relative;
+        }
+
+        .flow-step .step-tag {
+          font-size: 11px;
+          font-weight: 700;
+          color: #818cf8;
+          font-family: Consolas, monospace;
+          margin-bottom: 6px;
+        }
+
+        .flow-step h4 {
+          font-size: 14px;
+          margin-bottom: 6px;
+          color: white;
+        }
+
+        .flow-step p {
+          font-size: 12px;
+          color: var(--muted);
+          line-height: 1.45;
+        }
+
+        .code-box {
+          background: #060a14;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 12px 14px;
+          font-family: Consolas, monospace;
+          font-size: 11.5px;
+          color: #6ee7b7;
+          line-height: 1.5;
+          margin-top: 10px;
+        }
+
+        .slide-footer {
+          border-top: 1px solid var(--border);
+          padding-top: 10px;
+          display: flex;
+          justify-content: space-between;
+          font-size: 11.5px;
+          color: var(--muted);
+        }
+
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+
+        @media print {
+          body { background: var(--bg); }
+          .toolbar { display: none; }
+          .slide {
+            margin: 0;
+            border: none;
+            width: 297mm;
+            height: 210mm;
+          }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <span>Enable "Background graphics" &amp; "Landscape" when printing</span>
+    <button onclick="window.print()">Save as PDF</button>
+</div>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand">
+            <span>PromptMeter</span>
+            <span class="brand-badge">Stripe Usage Guardrail</span>
+        </div>
+        <div class="slide-num">01 / 06</div>
+    </div>
+
+    <div style="margin: auto 0;">
+        <div class="eyebrow">AI Infrastructure &amp; FinOps</div>
+        <h1>Real-Time Financial Guardrails<br/>for Autonomous AI Agents</h1>
+        <p class="subtitle">
+            A prepaid compute wallet, pre-flight circuit breaker, and real-time Stripe Billing Meter proxy
+            that prevents runaway LLM spend while keeping critical agents running seamlessly.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-box">
+                <div class="val">Pre-Flight</div>
+                <div class="lbl">Balance check before every LLM step</div>
+            </div>
+            <div class="stat-box">
+                <div class="val">Off-Session</div>
+                <div class="lbl">Idempotent auto-reload via vaulted card</div>
+            </div>
+            <div class="stat-box">
+                <div class="val">Hard-Stop</div>
+                <div class="lbl">Instant halt at configurable spend cap</div>
+            </div>
+            <div class="stat-box">
+                <div class="val">Live Rails</div>
+                <div class="lbl">Stripe Billing Meters + SSE webhook stream</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>PromptMeter — Autonomous Agent Token Governance</span>
+        <span>Powered by Stripe Billing Meters, Checkout, PaymentIntents &amp; Gemini 2.5 Flash</span>
+    </div>
+</section>
+
+<!-- SLIDE 2: THE PROBLEM -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand"><span>PromptMeter</span><span class="brand-badge">The Problem</span></div>
+        <div class="slide-num">02 / 06</div>
+    </div>
+
+    <div>
+        <div class="eyebrow">Why Traditional Billing Breaks for AI Agents</div>
+        <h2>Autonomous Multi-Step Loops Create Unbounded Spend Risk</h2>
+    </div>
+
+    <div class="grid-3">
+        <div class="card">
+            <span class="pill pill-rose">RISK 01 — RUNAWAY LOOPS</span>
+            <h3>Delayed Post-Paid Billing</h3>
+            <p>
+                Standard monthly invoicing detects cost spikes days or weeks too late. A stuck tool-calling
+                loop in an autonomous agent can burn thousands of tokens in minutes.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-amber">RISK 02 — MID-TASK FAILURES</span>
+            <h3>Brittle Hard Cutoffs</h3>
+            <p>
+                Naive rate limits abort valuable enterprise workflows at Step 3 of 4 with no automated
+                payment recovery, wasting compute already spent on earlier steps.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-indigo">RISK 03 — AUDIT BLIND SPOTS</span>
+            <h3>Disconnected Usage &amp; Payments</h3>
+            <p>
+                Teams lack a single real-time ledger connecting exact per-step LLM token consumption
+                to Stripe customer billing, webhooks, and multi-currency wallets.
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Problem Statement</span>
+        <span>Slide 2</span>
+    </div>
+</section>
+
+<!-- SLIDE 3: THE SOLUTION -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand"><span>PromptMeter</span><span class="brand-badge">The Solution</span></div>
+        <div class="slide-num">03 / 06</div>
+    </div>
+
+    <div>
+        <div class="eyebrow">Financial Circuit-Breaker Proxy</div>
+        <h2>Prepaid Wallets + Real-Time Metering + Automated Recovery</h2>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <span class="pill pill-emerald">PILLAR 1 — PREPAID &amp; VAULTED</span>
+            <h3>Stripe Checkout with Off-Session Setup</h3>
+            <ul>
+                <li>Users fund prepaid compute credits (USD, EUR, or INR) via Stripe Checkout.</li>
+                <li><code>setup_future_usage: 'off_session'</code> securely vaults the payment method.</li>
+                <li>Verified <code>checkout.session.completed</code> webhooks credit the ledger and bind the default card.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-amber">PILLAR 2 — PRE-FLIGHT GUARDRAIL</span>
+            <h3>Circuit Breaker Before Every Step</h3>
+            <ul>
+                <li><strong>Auto-Top-Up ON:</strong> If balance drops below threshold (<code>$0.50</code>), triggers an off-session reload (<code>+$5.00</code>) and continues cleanly.</li>
+                <li><strong>Auto-Top-Up OFF:</strong> If balance hits the hard-stop cap (<code>$0.25</code>), immediately halts the agent before calling the LLM.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-indigo">PILLAR 3 — USAGE METERING</span>
+            <h3>Stripe Billing Meter Events API</h3>
+            <ul>
+                <li>Captures exact token consumption per step from Gemini 2.5 Flash.</li>
+                <li>Streams metered events (<code>promptmeter_tokens_consumed</code>) directly to Stripe per customer.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-emerald">PILLAR 4 — LIVE OBSERVABILITY</span>
+            <h3>Real-Time SSE Event &amp; Webhook Drawer</h3>
+            <ul>
+                <li>Streams every Stripe API call, guardrail trigger, and webhook over Server-Sent Events (<code>/api/events/stream</code>).</li>
+                <li>Operators can inspect raw JSON payloads live as the agent executes.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Core Capabilities</span>
+        <span>Slide 3</span>
+    </div>
+</section>
+
+<!-- SLIDE 4: ARCHITECTURE FLOW -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand"><span>PromptMeter</span><span class="brand-badge">Architecture</span></div>
+        <div class="slide-num">04 / 06</div>
+    </div>
+
+    <div>
+        <div class="eyebrow">End-to-End Execution Lifecycle</div>
+        <h2>How Every Agent Step Is Governed &amp; Metered</h2>
+    </div>
+
+    <div class="flow">
+        <div class="flow-step">
+            <div class="step-tag">STEP 01</div>
+            <h4>Fund &amp; Vault</h4>
+            <p>User pays via Stripe Checkout. Webhook verifies signature, credits wallet, and stores default PaymentMethod.</p>
+        </div>
+        <div class="flow-step">
+            <div class="step-tag">STEP 02</div>
+            <h4>Pre-Flight Check</h4>
+            <p>Before each step, proxy checks balance vs. <code>thresholdCents</code> and <code>hardStopCapCents</code>.</p>
+        </div>
+        <div class="flow-step">
+            <div class="step-tag">STEP 03</div>
+            <h4>Reload or Halt</h4>
+            <p>Triggers idempotent off-session <code>PaymentIntent</code> if Auto-Top-Up is ON, or returns <code>HALTED_BY_GUARDRAIL</code>.</p>
+        </div>
+        <div class="flow-step">
+            <div class="step-tag">STEP 04</div>
+            <h4>LLM Execution</h4>
+            <p>Invokes Gemini 2.5 Flash (or offline simulator), measures exact tokens, and deducts <code>$0.0002/token</code>.</p>
+        </div>
+        <div class="flow-step">
+            <div class="step-tag">STEP 05</div>
+            <h4>Meter &amp; Stream</h4>
+            <p>Sends usage to <code>stripe.billing.meterEvents</code> and pushes live JSON events via SSE to React UI.</p>
+        </div>
+    </div>
+
+    <div class="grid-2" style="flex: 0;">
+        <div class="card">
+            <h3>Deterministic Idempotency Protection</h3>
+            <p>Retries during network blips never double-charge the customer because every off-session reload uses a step-scoped key:</p>
+            <div class="code-box">idempotencyKey = `topup_${userId}_${runId}_step_${stepIndex}`</div>
+        </div>
+        <div class="card">
+            <h3>Cryptographic Webhook Verification</h3>
+            <p>Incoming Stripe events hit <code>/api/webhooks/stripe</code> using raw body parsing before JSON middleware:</p>
+            <div class="code-box">stripe.webhooks.constructEvent(req.body, sig, STRIPE_WEBHOOK_SECRET)</div>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>System Architecture</span>
+        <span>Slide 4</span>
+    </div>
+</section>
+
+<!-- SLIDE 5: DEMO SCENARIOS -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand"><span>PromptMeter</span><span class="brand-badge">Live Demo Modes</span></div>
+        <div class="slide-num">05 / 06</div>
+    </div>
+
+    <div>
+        <div class="eyebrow">Interactive Proof Points</div>
+        <h2>Two Live Scenarios Demonstrating Financial Control</h2>
+    </div>
+
+    <div class="grid-2">
+        <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+            <span class="pill pill-emerald">SCENARIO A — AUTO-RELOAD ($1.80 PRESET)</span>
+            <h3>Zero-Downtime Autonomous Execution</h3>
+            <ul>
+                <li><strong>Initial State:</strong> Balance = <code>$1.80</code>, Auto-Top-Up = <code>ON</code>, Threshold = <code>$0.50</code>.</li>
+                <li><strong>Steps 1–3:</strong> Agent consumes tokens (~2,200–3,250 tokens/step at <code>$0.20 / 1k tokens</code>), pulling balance below <code>$0.50</code>.</li>
+                <li><strong>Circuit Breaker Fires:</strong> Off-session <code>PaymentIntent</code> reloads <code>+$5.00</code> automatically using the vaulted card.</li>
+                <li><strong>Outcome:</strong> Step 4 finishes cleanly (<code>COMPLETED</code>) with full Stripe Meter &amp; webhook audit trail.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="border-color: rgba(244, 63, 94, 0.45);">
+            <span class="pill pill-rose">SCENARIO B — HARD-STOP ($0.40 PRESET)</span>
+            <h3>Strict Spend Ceiling Enforcement</h3>
+            <ul>
+                <li><strong>Initial State:</strong> Balance = <code>$0.40</code>, Auto-Top-Up = <code>OFF</code>, Hard-Stop Cap = <code>$0.25</code>.</li>
+                <li><strong>Pre-Flight Guardrail:</strong> As soon as balance reaches <code>&lt;= $0.25</code> (or drops below threshold), execution stops immediately.</li>
+                <li><strong>Zero Overrun:</strong> The next LLM API call is blocked <em>before</em> tokens are spent.</li>
+                <li><strong>Outcome:</strong> Returns <code>HALTED_BY_GUARDRAIL</code> and emits a live <code>guardrail.halted</code> alert to the UI stream.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Demo Walkthrough</span>
+        <span>Slide 5</span>
+    </div>
+</section>
+
+<!-- SLIDE 6: TECH STACK & IMPACT -->
+<section class="slide">
+    <div class="slide-header">
+        <div class="brand"><span>PromptMeter</span><span class="brand-badge">Tech Stack &amp; Roadmap</span></div>
+        <div class="slide-num">06 / 06</div>
+    </div>
+
+    <div>
+        <div class="eyebrow">Built for Production Extensibility</div>
+        <h2>Technology Stack &amp; Next-Stage Evolution</h2>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <span class="pill pill-indigo">CURRENT IMPLEMENTATION</span>
+            <h3>Modern Full-Stack Architecture</h3>
+            <ul>
+                <li><strong>Frontend:</strong> React 18, Vite 6, Tailwind CSS, Lucide Icons, EventSource (SSE).</li>
+                <li><strong>Backend Proxy:</strong> Node.js, Express, persistent JSON ledger, REST + SSE API.</li>
+                <li><strong>Payments &amp; Metering:</strong> Stripe SDK v17 (Checkout, Customers, PaymentIntents, Webhooks, Billing Meters).</li>
+                <li><strong>AI Engine:</strong> Google GenAI SDK (<code>gemini-2.5-flash</code>) with deterministic offline simulator fallback.</li>
+                <li><strong>Currencies:</strong> Multi-currency wallet support (USD, EUR, INR).</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="pill pill-emerald">PRODUCTION ROADMAP</span>
+            <h3>Scaling Beyond the Demo</h3>
+            <ul>
+                <li><strong>Persistent Database:</strong> Migrate <code>ledger-state.json</code> to PostgreSQL / Redis with atomic balance locks.</li>
+                <li><strong>Multi-Tenant Auth:</strong> Per-organization API keys, team budget quotas, and role-based spend limits.</li>
+                <li><strong>Model-Aware Pricing:</strong> Dynamic per-model input/output token pricing tables across multiple LLM providers.</li>
+                <li><strong>Alerting &amp; Exports:</strong> Slack/email threshold notifications and Stripe Invoice reconciliation dashboards.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Thank You — PromptMeter</span>
+        <span>Slide 6</span>
+    </div>
+</section>
+
+</body>
+</html>
