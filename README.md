@@ -1,5 +1,9 @@
 # PromptMeter — AI Agent Financial Guardrail & Stripe Usage Proxy
 
+# Demo:
+1. Stripe: https://dashboard.stripe.com/acct_1UaW8TSlNnDvVqXE/test/dashboard
+2. Demo Url : https://meek-moxie-8a3eba.netlify.app/
+
 PromptMeter sits between autonomous multi-step AI agents and LLMs, turning Stripe into a real-time execution circuit-breaker. It tracks exact token usage per step, streams events to Stripe Billing Meters, and triggers deterministic off-session auto-top-ups—or halts execution cold—before runaway loops drain a budget.
 
 ## Stripe Primitives Used
